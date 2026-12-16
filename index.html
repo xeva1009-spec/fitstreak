@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101326">
+<title>FitStreak — Activity Tracker</title>
+<style>
+:root{--bg:#0c1020;--panel:#151b31;--panel2:#1c2440;--text:#f4f6ff;--muted:#a5aec8;--accent:#9b8cff;--accent2:#54d6c5;--danger:#ff7185;--line:#2b3555}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#292451 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#5c58bb);display:grid;place-items:center;font-size:22px}.brand h1{font-size:21px;line-height:1.1;margin:0}.brand small{color:var(--muted)}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+h2{font-size:17px;margin:0 0 13px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.card,.panel{background:linear-gradient(145deg,rgba(28,36,64,.96),rgba(19,25,45,.96));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px #0002}.stat-label{font-size:12px;color:var(--muted)}.stat{font-size:27px;font-weight:750;letter-spacing:-1px;margin-top:5px}.stat-sub{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-bottom:14px}.progress-track{height:10px;background:#303957;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px;transition:width .25s}.progress-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.alerts{display:grid;gap:8px}.alert{padding:10px 12px;border-radius:12px;background:#302b4e;border:1px solid #51467e;font-size:13px}.alert.good{background:#153b39;border-color:#23645e}.alert.warn{background:#452b38;border-color:#704151}
+.chart{display:flex;align-items:end;gap:10px;height:145px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px}.bar{width:min(34px,75%);min-height:3px;background:linear-gradient(180deg,var(--accent2),#6b65c9);border-radius:7px 7px 2px 2px}.bar-label{font-size:10px;color:var(--muted);text-align:center;overflow-wrap:anywhere}.bar-value{font-size:10px;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:11px}label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#10162a;color:var(--text);font:inherit;min-width:0}input:focus,select:focus{outline:2px solid #8174e8;border-color:transparent}.full{grid-column:1/-1}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:700;font-size:13px;cursor:pointer;background:linear-gradient(100deg,#9b8cff,#746be0);color:white}.btn.secondary{background:#2a3452;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#542d3c;color:#ffdce2;border:1px solid #794052}.actions{display:flex;gap:8px;flex-wrap:wrap}.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:12px}.entries{display:grid;gap:8px}.entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#11182c;border:1px solid var(--line);border-radius:13px}.entry-main{min-width:0}.entry-title{font-weight:700}.entry-meta{font-size:11px;color:var(--muted)}.entry-right{text-align:right;white-space:nowrap}.minutes{font-weight:800;color:var(--accent2)}.entry-actions{display:flex;gap:6px;margin-top:5px;justify-content:flex-end}.tiny{font-size:11px;padding:5px 8px;border-radius:8px}.empty{text-align:center;color:var(--muted);padding:25px 10px}.foot{text-align:center;color:#77819f;font-size:11px;margin-top:22px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters>*:last-child{grid-column:1/-1}.wrap{padding:16px 12px 35px}.stat{font-size:24px}}
+@media(max-width:390px){form{grid-template-columns:1fr}.full{grid-column:auto}.entry{align-items:flex-start}.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">⚡</div><div><h1>FitStreak</h1><small>Move more. Feel better.</small></div></div>
+ <div class="pill">YOUR ACTIVITY SPACE</div>
+</header>
+
+<section class="grid">
+ <div class="card"><div class="stat-label">ACTIVE MINUTES · 7 DAYS</div><div class="stat" id="total">0</div><div class="stat-sub">Including today</div></div>
+ <div class="card"><div class="stat-label">ACTIVE DAYS</div><div class="stat" id="days">0/7</div><div class="stat-sub">Days with movement</div></div>
+ <div class="card"><div class="stat-label">WEEKLY GOAL</div><div class="stat" id="goalStat">300</div><button class="btn secondary tiny" id="goalStatBtn" type="button" style="margin-top:6px">Change goal</button></div>
+ <div class="card"><div class="stat-label">LEFT TO GO</div><div class="stat" id="remaining">300</div><div class="stat-sub">Minutes remaining</div></div>
+</section>
+
+<section class="layout">
+ <div class="panel">
+  <h2>Weekly progress</h2>
+  <div class="progress-row"><span id="progressText">0% completed</span><span id="progressNums">0 / 300 min</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="muted" style="font-size:12px" id="progressHint">Every minute counts. Start today!</div>
+ </div>
+ <div class="panel">
+  <h2>Smart alerts</h2>
+  <div class="alerts" id="alerts"></div>
+ </div>
+</section>
+
+<section class="layout">
+ <div class="panel">
+  <h2>Activity breakdown</h2>
+  <div class="muted" style="font-size:11px">Minutes by activity · last 7 days</div>
+  <div class="chart" id="chart"></div>
+ </div>
+ <div class="panel">
+  <h2 id="formTitle">＋ Add an activity</h2>
+  <form id="activityForm">
+   <div><label for="date">Date</label><input id="date" type="date" required></div>
+   <div><label for="activity">Activity</label><input id="activity" list="activityOptions" placeholder="e.g. Walking" maxlength="35" required><datalist id="activityOptions"><option>Walking</option><option>Running</option><option>Cycling</option><option>Swimming</option><option>Sports</option><option>Yoga</option><option>Dancing</option><option>Workout</option></datalist></div>
+   <div><label for="minutes">Active minutes</label><input id="minutes" type="number" min="1" max="1440" step="1" placeholder="30" required></div>
+   <div><label for="energy">Energy after</label><select id="energy" required><option value="">Choose 1–5</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="3">3 · Okay</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div>
+   <div class="full actions"><button class="btn" id="saveBtn" type="submit">Save activity</button><button class="btn secondary" type="button" id="cancelEdit" hidden>Cancel edit</button></div>
+  </form>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="history-head"><div><h2 style="margin:0">Activity history</h2><div class="muted" style="font-size:11px">Newest records first · saved on this device</div></div><button class="btn secondary tiny" id="exportBtn" type="button">Export CSV</button></div>
+ <div class="filters">
+  <div><label for="filterActivity">Category</label><select id="filterActivity"><option value="">All activities</option></select></div>
+  <div><label for="fromDate">From date</label><input id="fromDate" type="date"></div>
+  <div><label for="toDate">To date</label><input id="toDate" type="date"></div>
+ </div>
+ <div class="entries" id="history"></div>
+</section>
+<div class="foot">FitStreak · Small steps make strong habits · Data stays in this browser</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'fitstreak_entries_v1';
+const GOAL_KEY = 'fitstreak_goal_v1';
+let entries = loadEntries();
+let editingId = null;
+let goal = Number(localStorage.getItem(GOAL_KEY)) || 300;
+
+function loadEntries(){
+ try { const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); return Array.isArray(v)?v:[]; }
+ catch(e){ return []; }
+}
+function save(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(entries)); }
+function localISO(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;}
+function dateObj(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function dayDiff(a,b){return Math.round((dateObj(a)-dateObj(b))/86400000);}
+function last7(){const today=dateObj(localISO());const start=new Date(today);start.setDate(start.getDate()-6);return {start:localISO(start),end:localISO(today)};}
+function weeklyEntries(){const r=last7();return entries.filter(e=>e.date>=r.start&&e.date<=r.end);}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const week=weeklyEntries(), total=week.reduce((s,e)=>s+e.minutes,0), days=new Set(week.map(e=>e.date)).size, left=Math.max(0,goal-total), pct=Math.min(100,Math.round(total/goal*100));
+ $('total').textContent=total; $('days').textContent=days+'/7'; $('goalStat').textContent=goal; $('remaining').textContent=left;
+ $('progressText').textContent=pct+'% completed'; $('progressNums').textContent=total+' / '+goal+' min'; $('progressFill').style.width=pct+'%';
+ $('progressHint').textContent=total>=goal?'Goal reached! Amazing work.':left+' more minutes to reach your weekly goal.';
+ renderAlerts(total,left); renderChart(week); renderHistory(); updateCategoryFilter();
+}
+function renderAlerts(total,left){
+ const today=localISO(), activeDates=new Set(entries.map(e=>e.date));
+ let inactive=0; for(let i=0;i<3;i++){const d=new Date();d.setDate(d.getDate()-i);if(!activeDates.has(localISO(d)))inactive++;else break;}
+ const messages=[];
+ if(inactive===3) messages.push(['warn','No activity logged for 3 days. Time to move!']);
+ if(left>0) messages.push(['','You’re '+left+' minutes short of this week’s goal.']);
+ if(total>=goal) messages.push(['good','You reached your weekly activity goal. Keep it going!']);
+ if(!messages.length) messages.push(['good','You’re building a great movement habit.']);
+ $('alerts').innerHTML=messages.map(([c,m])=>`<div class="alert ${c}">${m}</div>`).join('');
+}
+function renderChart(week){
+ const sums={};week.forEach(e=>sums[e.activity]=(sums[e.activity]||0)+e.minutes);
+ const items=Object.entries(sums).sort((a,b)=>b[1]-a[1]).slice(0,7);
+ if(!items.length){$('chart').innerHTML='<div class="empty" style="width:100%">Log an activity to see your chart.</div>';return;}
+ const max=Math.max(...items.map(x=>x[1]));
+ $('chart').innerHTML=items.map(([name,val])=>`<div class="bar-col"><span class="bar-value">${val}</span><div class="bar" style="height:${Math.max(4,val/max*88)}%"></div><span class="bar-label">${safe(name)}</span></div>`).join('');
+}
+function updateCategoryFilter(){
+ const select=$('filterActivity'),old=select.value, cats=[...new Set(entries.map(e=>e.activity))].sort();
+ select.innerHTML='<option value="">All activities</option>'+cats.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join('');
+ if(cats.includes(old))select.value=old;
+}
+function renderHistory(){
+ const cat=$('filterActivity').value,from=$('fromDate').value,to=$('toDate').value;
+ let list=[...entries].sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+ list=list.filter(e=>(!cat||e.activity===cat)&&(!from||e.date>=from)&&(!to||e.date<=to));
+ if(!list.length){$('history').innerHTML='<div class="empty">No matching activities yet.</div>';return;}
+ $('history').innerHTML=list.map(e=>`<div class="entry"><div class="entry-main"><div class="entry-title">${safe(e.activity)}</div><div class="entry-meta">${e.date} · Energy after: ${e.energy}/5</div></div><div class="entry-right"><div class="minutes">${e.minutes} min</div><div class="entry-actions"><button class="btn secondary tiny" data-edit="${e.id}">Edit</button><button class="btn danger tiny" data-delete="${e.id}">Delete</button></div></div></div>`).join('');
+}
+function resetForm(){editingId=null;$('activityForm').reset();$('date').value=localISO();$('formTitle').textContent='＋ Add an activity';$('saveBtn').textContent='Save activity';$('cancelEdit').hidden=true;}
+$('activityForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const date=$('date').value,activity=$('activity').value.trim(),minutes=Number($('minutes').value),energy=Number($('energy').value),today=localISO();
+ if(!date||!activity||!Number.isInteger(minutes)||minutes<1||minutes>1440||!Number.isInteger(energy)||energy<1||energy>5){alert('Please complete every field with valid values. Minutes must be 1–1440 and energy must be 1–5.');return;}
+ const parsed=dateObj(date);
+ if(Number.isNaN(parsed.getTime())||localISO(parsed)!==date||date>today){alert('Please enter a valid date that is not in the future.');return;}
+ const record={id:editingId||String(Date.now())+Math.random().toString(16).slice(2),date,activity,minutes,energy,createdAt:editingId?(entries.find(x=>x.id===editingId)?.createdAt||Date.now()):Date.now()};
+ if(editingId)entries=entries.map(x=>x.id===editingId?record:x);else entries.push(record);
+ save();resetForm();render();
+});
+$('history').addEventListener('click',e=>{
+ const edit=e.target.dataset.edit,del=e.target.dataset.delete;
+ if(edit){const x=entries.find(a=>a.id===edit);if(!x)return;editingId=x.id;$('date').value=x.date;$('activity').value=x.activity;$('minutes').value=x.minutes;$('energy').value=x.energy;$('formTitle').textContent='✎ Edit activity';$('saveBtn').textContent='Update activity';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
+ if(del){if(!confirm('Delete this activity? This cannot be undone.'))return;entries=entries.filter(a=>a.id!==del);save();if(editingId===del)resetForm();render();}
+});
+$('cancelEdit').addEventListener('click',resetForm);
+['filterActivity','fromDate','toDate'].forEach(id=>$(id).addEventListener('change',renderHistory));
+$('fromDate').addEventListener('change',()=>{if($('toDate').value&&$('fromDate').value>$('toDate').value){alert('From date cannot be after To date.');$('fromDate').value='';}renderHistory();});
+$('toDate').addEventListener('change',()=>{if($('fromDate').value&&$('toDate').value<$('fromDate').value){alert('To date cannot be before From date.');$('toDate').value='';}renderHistory();});
+$('goalStatBtn').addEventListener('click',()=>{const value=prompt('Set your weekly active-minutes goal (1–10080):',goal);if(value===null)return;const n=Number(value);if(!Number.isInteger(n)||n<1||n>10080){alert('Enter a whole number between 1 and 10080.');return;}goal=n;localStorage.setItem(GOAL_KEY,String(goal));render();});
+$('exportBtn').addEventListener('click',()=>{
+ const rows=[['Date','Activity','Minutes','Energy after'],...entries.map(e=>[e.date,e.activity,e.minutes,e.energy])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fitstreak-history.csv';a.click();URL.revokeObjectURL(url);
+});
+$('date').max=localISO();resetForm();render();
+</script>
+</body>
+</html>
