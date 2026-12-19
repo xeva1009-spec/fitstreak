@@ -13,6 +13,34 @@ h2{font-size:17px;margin:0 0 13px}.muted{color:var(--muted)}.grid{display:grid;g
 .alerts{display:grid;gap:8px}.alert{padding:10px 12px;border-radius:12px;background:#302b4e;border:1px solid #51467e;font-size:13px}.alert.good{background:#153b39;border-color:#23645e}.alert.warn{background:#452b38;border-color:#704151}
 .chart{display:flex;align-items:end;gap:10px;height:145px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px}.bar{width:min(34px,75%);min-height:3px;background:linear-gradient(180deg,var(--accent2),#6b65c9);border-radius:7px 7px 2px 2px}.bar-label{font-size:10px;color:var(--muted);text-align:center;overflow-wrap:anywhere}.bar-value{font-size:10px;color:var(--muted)}
 form{display:grid;grid-template-columns:1fr 1fr;gap:11px}label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#10162a;color:var(--text);font:inherit;min-width:0}input:focus,select:focus{outline:2px solid #8174e8;border-color:transparent}.full{grid-column:1/-1}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:700;font-size:13px;cursor:pointer;background:linear-gradient(100deg,#9b8cff,#746be0);color:white}.btn.secondary{background:#2a3452;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#542d3c;color:#ffdce2;border:1px solid #794052}.actions{display:flex;gap:8px;flex-wrap:wrap}.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:12px}.entries{display:grid;gap:8px}.entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#11182c;border:1px solid var(--line);border-radius:13px}.entry-main{min-width:0}.entry-title{font-weight:700}.entry-meta{font-size:11px;color:var(--muted)}.entry-right{text-align:right;white-space:nowrap}.minutes{font-weight:800;color:var(--accent2)}.entry-actions{display:flex;gap:6px;margin-top:5px;justify-content:flex-end}.tiny{font-size:11px;padding:5px 8px;border-radius:8px}.empty{text-align:center;color:var(--muted);padding:25px 10px}.foot{text-align:center;color:#77819f;font-size:11px;margin-top:22px}
+
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.bonus-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-head,.cal-day{text-align:center;font-size:11px;color:var(--muted)}
+.cal-day{border:1px solid var(--line);border-radius:9px;min-height:34px;display:grid;place-items:center;background:#11182c}
+.cal-day.active{background:#24645c;border-color:#54d6c5;color:#fff;font-weight:800}
+.cal-day.today{outline:2px solid var(--accent)}
+.cal-day.blank{visibility:hidden}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.badge-item{border:1px solid var(--line);border-radius:12px;padding:10px;background:#11182c;display:flex;gap:9px;align-items:center}
+.badge-icon{font-size:22px;filter:grayscale(1);opacity:.45}
+.badge-item.unlocked{border-color:#766bd2;background:#29264b}
+.badge-item.unlocked .badge-icon{filter:none;opacity:1}
+.badge-name{font-size:12px;font-weight:750}.badge-desc{font-size:10px;color:var(--muted)}
+.report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.report-stat{background:#11182c;border:1px solid var(--line);border-radius:11px;padding:10px}
+.report-stat strong{display:block;font-size:20px;color:var(--accent2)}
+.report-stat span{font-size:10px;color:var(--muted)}
+.quote{font-size:14px;font-weight:650;line-height:1.5}
+body.light{--bg:#f2f4fb;--panel:#fff;--panel2:#eef1fa;--text:#202640;--muted:#626d87;--accent:#6b5bd2;--accent2:#168c7e;--danger:#c33f58;--line:#d9deed;background:radial-gradient(circle at 85% 0%,#e4e0ff 0,transparent 34%),var(--bg);color:var(--text)}
+body.light .card,body.light .panel{background:linear-gradient(145deg,#fff,#f8f9ff)}
+body.light input,body.light select,body.light .entry,body.light .cal-day,body.light .badge-item,body.light .report-stat{background:#f5f7fc;color:var(--text)}
+body.light .cal-day.active{background:#bce9df;color:#17483f}
+body.light .badge-item.unlocked{background:#eeebff}
+@media(max-width:700px){.bonus-grid{grid-template-columns:1fr}.top-actions .pill{display:none}}
+@media(max-width:390px){.report-stats{grid-template-columns:1fr 1fr}.badges{grid-template-columns:1fr}}
+
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters>*:last-child{grid-column:1/-1}.wrap{padding:16px 12px 35px}.stat{font-size:24px}}
 @media(max-width:390px){form{grid-template-columns:1fr}.full{grid-column:auto}.entry{align-items:flex-start}.pill{display:none}}
 </style>
@@ -42,6 +70,38 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:11px}label{font-size:12px;co
   <h2>Smart alerts</h2>
   <div class="alerts" id="alerts"></div>
  </div>
+</section>
+
+<section class="bonus-grid">
+ <div class="panel">
+  <h2>🔥 Activity streak calendar</h2>
+  <div class="muted" style="font-size:11px;margin-bottom:10px">Your current month's movement at a glance</div>
+  <div class="calendar" id="streakCalendar"></div>
+  <div class="muted" id="streakSummary" style="font-size:11px;margin-top:10px"></div>
+ </div>
+ <div class="panel">
+  <h2>🏅 Achievement badges</h2>
+  <div class="badges" id="achievementBadges"></div>
+ </div>
+</section>
+
+<section class="bonus-grid">
+ <div class="panel">
+  <h2>📊 Monthly fitness report</h2>
+  <div class="muted" id="monthLabel" style="font-size:11px;margin-bottom:10px"></div>
+  <div class="report-stats" id="monthlyReport"></div>
+ </div>
+ <div class="panel">
+  <h2>🏆 Personal records</h2>
+  <div class="report-stats" id="personalRecords"></div>
+  <div class="muted" style="font-size:11px;margin-top:10px">Records update automatically when you add, edit or delete activities.</div>
+ </div>
+</section>
+
+<section class="panel" style="margin-bottom:14px">
+ <h2>💬 Daily motivation</h2>
+ <div class="quote" id="dailyQuote"></div>
+ <div class="muted" style="font-size:11px;margin-top:5px">A little movement can make a big difference.</div>
 </section>
 
 <section class="layout">
@@ -97,7 +157,7 @@ function render(){
  $('total').textContent=total; $('days').textContent=days+'/7'; $('goalStat').textContent=goal; $('remaining').textContent=left;
  $('progressText').textContent=pct+'% completed'; $('progressNums').textContent=total+' / '+goal+' min'; $('progressFill').style.width=pct+'%';
  $('progressHint').textContent=total>=goal?'Goal reached! Amazing work.':left+' more minutes to reach your weekly goal.';
- renderAlerts(total,left); renderChart(week); renderHistory(); updateCategoryFilter();
+ renderAlerts(total,left); renderChart(week); renderHistory(); updateCategoryFilter(); renderBonus();
 }
 function renderAlerts(total,left){
  const today=localISO(), activeDates=new Set(entries.map(e=>e.date));
@@ -128,6 +188,60 @@ function renderHistory(){
  if(!list.length){$('history').innerHTML='<div class="empty">No matching activities yet.</div>';return;}
  $('history').innerHTML=list.map(e=>`<div class="entry"><div class="entry-main"><div class="entry-title">${safe(e.activity)}</div><div class="entry-meta">${e.date} · Energy after: ${e.energy}/5</div></div><div class="entry-right"><div class="minutes">${e.minutes} min</div><div class="entry-actions"><button class="btn secondary tiny" data-edit="${e.id}">Edit</button><button class="btn danger tiny" data-delete="${e.id}">Delete</button></div></div></div>`).join('');
 }
+
+function renderBonus(){
+ const now=new Date(), year=now.getFullYear(), month=now.getMonth(), today=localISO();
+ const monthEntries=entries.filter(e=>{const d=dateObj(e.date);return d.getFullYear()===year&&d.getMonth()===month;});
+ const activeDates=new Set(monthEntries.map(e=>e.date));
+ const first=new Date(year,month,1), daysInMonth=new Date(year,month+1,0).getDate();
+ const cal=$('streakCalendar');
+ const heads=['S','M','T','W','T','F','S'];
+ cal.innerHTML=heads.map(x=>`<div class="cal-head">${x}</div>`).join('');
+ for(let i=0;i<first.getDay();i++)cal.innerHTML+='<div class="cal-day blank"></div>';
+ for(let d=1;d<=daysInMonth;d++){
+  const iso=localISO(new Date(year,month,d));
+  const cls=(activeDates.has(iso)?' active':'')+(iso===today?' today':'');
+  cal.innerHTML+=`<div class="cal-day${cls}" title="${activeDates.has(iso)?'Activity logged':'No activity logged'}">${d}</div>`;
+ }
+ let streak=0, cursor=dateObj(today);
+ if(!activeDates.has(today))cursor.setDate(cursor.getDate()-1);
+ while(activeDates.has(localISO(cursor))){streak++;cursor.setDate(cursor.getDate()-1);}
+ $('streakSummary').textContent=`Current streak: ${streak} day${streak===1?'':'s'} · ${activeDates.size} active day${activeDates.size===1?'':'s'} this month`;
+
+ const totalAll=entries.reduce((s,e)=>s+e.minutes,0), activeAll=new Set(entries.map(e=>e.date)).size;
+ const badgeDefs=[
+  ['🌱','First steps','Log your first activity',entries.length>=1],
+  ['🔥','3-day mover','Be active on 3 different days',activeAll>=3],
+  ['⚡','5-day mover','Be active on 5 different days',activeAll>=5],
+  ['💯','100 minutes','Log 100 total active minutes',totalAll>=100],
+  ['🏃','500 minutes','Log 500 total active minutes',totalAll>=500],
+  ['🎯','Goal getter','Reach your weekly goal',weeklyEntries().reduce((s,e)=>s+e.minutes,0)>=goal]
+ ];
+ $('achievementBadges').innerHTML=badgeDefs.map(([ico,name,desc,ok])=>`<div class="badge-item${ok?' unlocked':''}"><span class="badge-icon">${ico}</span><div><div class="badge-name">${name}${ok?' ✓':''}</div><div class="badge-desc">${desc}</div></div></div>`).join('');
+
+ const monthTotal=monthEntries.reduce((s,e)=>s+e.minutes,0);
+ const monthDays=new Set(monthEntries.map(e=>e.date)).size;
+ const monthBest=monthEntries.reduce((best,e)=>Math.max(best,e.minutes),0);
+ $('monthLabel').textContent=now.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ $('monthlyReport').innerHTML=`<div class="report-stat"><strong>${monthTotal}</strong><span>Active minutes</span></div><div class="report-stat"><strong>${monthDays}</strong><span>Active days</span></div><div class="report-stat"><strong>${monthBest}</strong><span>Longest session (min)</span></div>`;
+
+ const bestSession=entries.reduce((best,e)=>Math.max(best,e.minutes),0);
+ const bestDay={};entries.forEach(e=>bestDay[e.date]=(bestDay[e.date]||0)+e.minutes);
+ const bestDayMinutes=Object.values(bestDay).reduce((m,v)=>Math.max(m,v),0);
+ const bestWeek={};entries.forEach(e=>{const d=dateObj(e.date);const monday=new Date(d);monday.setDate(d.getDate()-((d.getDay()+6)%7));const key=localISO(monday);bestWeek[key]=(bestWeek[key]||0)+e.minutes;});
+ const bestWeekMinutes=Object.values(bestWeek).reduce((m,v)=>Math.max(m,v),0);
+ $('personalRecords').innerHTML=`<div class="report-stat"><strong>${bestSession}</strong><span>Longest workout (min)</span></div><div class="report-stat"><strong>${bestDayMinutes}</strong><span>Best day (min)</span></div><div class="report-stat"><strong>${bestWeekMinutes}</strong><span>Best week (min)</span></div>`;
+
+ const quotes=['Small steps every day add up to big changes.','You do not have to be perfect. Just keep moving.','Your future self will thank you for moving today.','Progress is progress, no matter how small.','A little activity is better than none.','You are stronger than yesterday.','Make time to move, and make time for yourself.'];
+ const dayOfYear=Math.floor((dateObj(today)-new Date(year,0,0))/86400000);
+ $('dailyQuote').textContent='“'+quotes[dayOfYear%quotes.length]+'”';
+}
+function applyTheme(){
+ const light=localStorage.getItem('fitstreak_theme_v1')==='light';
+ document.body.classList.toggle('light',light);
+ $('themeBtn').textContent=light?'🌙 Dark mode':'☀️ Light mode';
+}
+
 function resetForm(){editingId=null;$('activityForm').reset();$('date').value=localISO();$('formTitle').textContent='＋ Add an activity';$('saveBtn').textContent='Save activity';$('cancelEdit').hidden=true;}
 $('activityForm').addEventListener('submit',e=>{
  e.preventDefault();
@@ -154,7 +268,8 @@ $('exportBtn').addEventListener('click',()=>{
  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
  const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fitstreak-history.csv';a.click();URL.revokeObjectURL(url);
 });
-$('date').max=localISO();resetForm();render();
+$('themeBtn').addEventListener('click',()=>{const next=document.body.classList.contains('light')?'dark':'light';localStorage.setItem('fitstreak_theme_v1',next);applyTheme();});
+applyTheme();$('date').max=localISO();resetForm();render();
 </script>
 </body>
 </html>
